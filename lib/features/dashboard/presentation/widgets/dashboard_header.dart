@@ -1,19 +1,19 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:google_fonts/google_fonts.dart';
 import '../../../../core/theme/app_colors.dart';
+import '../../../auth/state/auth_provider.dart';
 
-class DashboardHeader extends StatelessWidget {
+class DashboardHeader extends ConsumerWidget {
   const DashboardHeader({super.key});
 
   @override
-  Widget build(BuildContext context) {
+  Widget build(BuildContext context, WidgetRef ref) {
+    final authState = ref.watch(authProvider);
+    final user = authState.user;
+
     return Container(
-      padding: const EdgeInsets.fromLTRB(
-        20,
-        50,
-        20,
-        60,
-      ), // Increased bottom padding for height
+      padding: const EdgeInsets.fromLTRB(20, 50, 20, 60),
       decoration: const BoxDecoration(
         color: AppColors.primaryTeal,
         borderRadius: BorderRadius.only(
@@ -31,7 +31,7 @@ class DashboardHeader extends StatelessWidget {
               border: Border.all(color: Colors.white, width: 2),
             ),
             child: const CircleAvatar(
-              radius: 24,
+              radius: 28,
               backgroundImage: NetworkImage(
                 'https://i.pravatar.cc/150?u=a042581f4e29026024d',
               ),
@@ -45,7 +45,7 @@ class DashboardHeader extends StatelessWidget {
               mainAxisSize: MainAxisSize.min,
               children: [
                 Text(
-                  'K.Ashok Kumar',
+                  user?.name ?? 'Loading...',
                   style: GoogleFonts.outfit(
                     color: Colors.white,
                     fontSize: 18,
@@ -53,7 +53,7 @@ class DashboardHeader extends StatelessWidget {
                   ),
                 ),
                 Text(
-                  'Admin (Managing Director)',
+                  '${user?.role ?? ""} (${user?.designation ?? "User"})',
                   style: GoogleFonts.outfit(
                     color: Colors.white.withOpacity(0.8),
                     fontSize: 12,
@@ -66,7 +66,12 @@ class DashboardHeader extends StatelessWidget {
           // Actions
           Row(
             children: [
-              _HeaderIcon(Icons.chat_bubble_outline_rounded, hasBadge: true),
+              _HeaderIcon(
+                Icons.logout_rounded,
+                onTap: () {
+                  ref.read(authProvider.notifier).logout();
+                },
+              ),
               const SizedBox(width: 16),
               _HeaderIcon(Icons.notifications_none_rounded, hasBadge: true),
             ],
@@ -80,27 +85,31 @@ class DashboardHeader extends StatelessWidget {
 class _HeaderIcon extends StatelessWidget {
   final IconData icon;
   final bool hasBadge;
-  const _HeaderIcon(this.icon, {this.hasBadge = false});
+  final VoidCallback? onTap;
+  const _HeaderIcon(this.icon, {this.hasBadge = false, this.onTap});
 
   @override
   Widget build(BuildContext context) {
-    return Stack(
-      children: [
-        Icon(icon, color: Colors.white, size: 26),
-        if (hasBadge)
-          Positioned(
-            right: 0,
-            top: 0,
-            child: Container(
-              width: 8,
-              height: 8,
-              decoration: const BoxDecoration(
-                color: Colors.red,
-                shape: BoxShape.circle,
+    return GestureDetector(
+      onTap: onTap,
+      child: Stack(
+        children: [
+          Icon(icon, color: Colors.white, size: 26),
+          if (hasBadge)
+            Positioned(
+              right: 0,
+              top: 0,
+              child: Container(
+                width: 8,
+                height: 8,
+                decoration: const BoxDecoration(
+                  color: Colors.red,
+                  shape: BoxShape.circle,
+                ),
               ),
             ),
-          ),
-      ],
+        ],
+      ),
     );
   }
 }

@@ -3,6 +3,7 @@ import 'package:flutter/material.dart';
 class AppColors {
   // Primary Teal Scheme
   static const Color primaryTeal = Color(0xFF00796B); // Main Header Color
+  static const Color primary = primaryTeal;
   static const Color lightTeal = Color(0xFFE0F2F1); // Light background accents
 
   // Dashboard Metrics

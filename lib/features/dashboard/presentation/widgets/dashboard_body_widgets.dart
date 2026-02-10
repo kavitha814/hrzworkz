@@ -262,7 +262,6 @@ class ApprovalsPanel extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Container(
-      height: 100,
       margin: const EdgeInsets.symmetric(horizontal: 16),
       decoration: BoxDecoration(
         gradient: const LinearGradient(
@@ -275,35 +274,38 @@ class ApprovalsPanel extends StatelessWidget {
         ),
         borderRadius: BorderRadius.circular(24),
       ),
-      child: ListView(
-        scrollDirection: Axis.horizontal,
-        padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 12),
-        children: [
-          _ApprovalItem(
-            icon: Icons.assignment_ind,
-            label: 'Leave\nApprovals',
-            badge: '5',
-          ),
-          const VerticalDivider(
-            color: Colors.white30,
-            indent: 10,
-            endIndent: 10,
-          ),
-          _AvatarItem('C.Rajesh', '1'),
-          _AvatarItem('M.Sarjin', '2'),
-          _AvatarItem('F.Ramesh', '3'),
-          _AvatarItem('R.Raja', '4'),
-          const VerticalDivider(
-            color: Colors.white30,
-            indent: 10,
-            endIndent: 10,
-          ),
-          _ApprovalItem(
-            icon: Icons.chevron_right,
-            label: 'View all',
-            isAction: true,
-          ),
-        ],
+      child: SizedBox(
+        height: 120,
+        child: ListView(
+          scrollDirection: Axis.horizontal,
+          padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 12),
+          children: [
+            _ApprovalItem(
+              icon: Icons.assignment_ind,
+              label: 'Leave\nApprovals',
+              badge: '5',
+            ),
+            const VerticalDivider(
+              color: Colors.white30,
+              indent: 10,
+              endIndent: 10,
+            ),
+            _AvatarItem('C.Rajesh', '1'),
+            _AvatarItem('M.Sarjin', '2'),
+            _AvatarItem('F.Ramesh', '3'),
+            _AvatarItem('R.Raja', '4'),
+            const VerticalDivider(
+              color: Colors.white30,
+              indent: 10,
+              endIndent: 10,
+            ),
+            _ApprovalItem(
+              icon: Icons.chevron_right,
+              label: 'View all',
+              isAction: true,
+            ),
+          ],
+        ),
       ),
     );
   }
@@ -384,20 +386,21 @@ class _AvatarItem extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Padding(
-      padding: const EdgeInsets.symmetric(horizontal: 8.0),
+      padding: const EdgeInsets.symmetric(horizontal: 12.0),
       child: Column(
         mainAxisAlignment: MainAxisAlignment.center,
         children: [
           CircleAvatar(
-            radius: 18,
+            radius: 26,
             backgroundImage: NetworkImage('https://i.pravatar.cc/150?u=$id'),
           ),
-          const SizedBox(height: 4),
+          const SizedBox(height: 6),
           Text(
             name,
             style: GoogleFonts.outfit(
-              fontSize: 9,
+              fontSize: 10,
               color: Colors.brown.shade800,
+              fontWeight: FontWeight.w500,
             ),
           ),
         ],
